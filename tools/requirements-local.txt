@@ -1,0 +1,4 @@
+# Motor de transcripción local (sin API). Requiere ffmpeg instalado.
+# Uso: pip install -r tools/requirements-local.txt
+#      python tools/pipeline.py --file video.mp4 --engine local --stt-model small
+faster-whisper>=1.0.0

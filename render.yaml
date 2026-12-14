@@ -1,0 +1,23 @@
+# Servicio de procesamiento del Blog Salud para Render.
+# Blueprint: Render → New → Blueprint → este repositorio.
+# El servicio recibe videos (URL o archivo), los transcribe con Whisper
+# y devuelve el artículo en español ya revisado.
+services:
+  - type: web
+    name: blog-salud-proceso
+    runtime: python3
+    plan: free
+    buildCommand: pip install -r tools/requirements.txt
+    startCommand: uvicorn tools.server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /
+    aptPackages:
+      - ffmpeg
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_BASE_URL
+        value: https://api.openai.com/v1
+      - key: LLM_MODEL
+        value: gpt-4o-mini

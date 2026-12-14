@@ -1,0 +1,17 @@
+{
+  "name": "blog-salud",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blog de salud en español: video → audio → Whisper → artículo revisado → publicación automática",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js",
+    "serve": "python3 -m http.server 8080 --directory dist"
+  },
+  "dependencies": {
+    "marked": "^12.0.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
